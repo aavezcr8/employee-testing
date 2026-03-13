@@ -1,0 +1,13 @@
+<h2>My Attendance</h2>
+<ul id="list"></ul>
+
+<script>
+const name = prompt("Enter your name");
+fetch("/attendance/" + name)
+.then(r=>r.json())
+.then(data=>{
+ data.forEach(a=>{
+  list.innerHTML += `<li>${a.date} - ${a.status}</li>`;
+ });
+});
+</script>

@@ -1,0 +1,19 @@
+<h2>Add Salary</h2>
+<input id="emp" placeholder="Employee Name"><br>
+<input id="month" placeholder="Month"><br>
+<input id="amount" placeholder="Amount"><br>
+<button onclick="add()">Add Salary</button>
+
+<script>
+function add(){
+ fetch("/salary/add",{
+  method:"POST",
+  headers:{ "Content-Type":"application/json" },
+  body:JSON.stringify({
+    employee_name:emp.value,
+    month:month.value,
+    amount:amount.value
+  })
+ }).then(r=>r.text()).then(alert);
+}
+</script>

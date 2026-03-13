@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee List</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+    .container {
+      margin: 60px auto;
+      width: 80%;
+      max-width: 700px;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 15px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background: #2c3e50;
+      color: white;
+    }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #3498db;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  Employee Management System
+</header>
+
+<div class="container">
+  <h2>Employee List</h2>
+  <button onclick="load()">Load Employees</button>
+
+  <table>
+    <thead>
+  <tr>
+    <th>Name</th>
+    <th>Department</th>
+    <th>Salary</th>
+    <th>Actions</th>
+  </tr>
+</thead>
+    <tbody id="list"></tbody>
+  </table>
+
+  <a href="index.html">⬅ Back to Home</a>
+</div>
+
+<script>
+function load(){
+ fetch("/employees")
+ .then(res=>res.json())
+ .then(show);
+}
+
+function show(data){
+ list.innerHTML="";
+ data.forEach(e=>{
+  list.innerHTML += `
+    <tr>
+      <td><input value="${e.name}" id="name${e.id}"></td>
+      <td><input value="${e.department}" id="dept${e.id}"></td>
+      <td><input value="${e.salary}" id="sal${e.id}"></td>
+      <td>
+        <button onclick="update(${e.id})">✏️</button>
+        <button onclick="del(${e.id})">❌</button>
+      </td>
+    </tr>
+  `;
+ });
+}
+
+function update(id){
+ fetch("/employees/update/" + id,{
+  method:"PUT",
+  headers:{ "Content-Type":"application/json" },
+  body:JSON.stringify({
+    name:document.getElementById("name"+id).value,
+    department:document.getElementById("dept"+id).value,
+    salary:document.getElementById("sal"+id).value
+  })
+ })
+ .then(res=>res.text())
+ .then(alert);
+}
+
+function del(id){
+ if(confirm("Delete this employee?")){
+  fetch("/employees/delete/" + id,{ method:"DELETE" })
+  .then(res=>res.text())
+  .then(()=>{
+    alert("Employee Deleted");
+    load();
+  });
+ }
+}
+</script>
+
+
+</body>
+</html>

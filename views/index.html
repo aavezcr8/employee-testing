@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Management System</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+    .container {
+      margin: 40px auto;
+      width: 500px;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    /* GRID BUTTONS */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    a, button {
+      padding: 14px;
+      background: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    a:hover, button:hover {
+      background: #2980b9;
+    }
+
+    .full {
+      grid-column: span 2;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  Employee Management System
+</header>
+
+<div class="container">
+  <h3>Welcome</h3>
+  <p id="info"></p>
+
+  <div class="btn-grid">
+    <a href="viewEmployee.html">📋 View Employees</a>
+    <a href="myTask.html">📝 Assigned Tasks</a>
+
+    <a href="mySalary.html">💰 My Salary</a>
+    <a href="myAttendance.html">🕒 My Attendance</a>
+
+    <!-- ADMIN ONLY -->
+    <a href="addEmployee.html" id="adminLink">➕ Add Employee</a>
+    <a href="assignTask.html" id="taskAdmin">📌 Assign Task</a>
+
+    <a href="addSalary.html" id="salaryAdmin">➕ Add Salary</a>
+    <a href="markAttendance.html" id="attAdmin">📌 Mark Attendance</a>
+
+    <button class="full" onclick="logout()">🚪 Logout</button>
+  </div>
+</div>
+
+<footer>
+  Employee Management System
+</footer>
+
+<script>
+  const role = localStorage.getItem("role");
+
+  if(!role){
+    window.location = "login.html";
+  }
+
+  document.getElementById("info").innerText =
+    "You are logged in as " + role;
+
+  if(role !== "admin"){
+    document.getElementById("adminLink").style.display = "none";
+    document.getElementById("taskAdmin").style.display = "none";
+    document.getElementById("salaryAdmin").style.display = "none";
+    document.getElementById("attAdmin").style.display = "none";
+  }
+
+  function logout(){
+    localStorage.clear();
+    window.location = "login.html";
+  }
+</script>
+
+</body>
+</html>

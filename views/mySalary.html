@@ -1,0 +1,13 @@
+<h2>My Salary</h2>
+<ul id="list"></ul>
+
+<script>
+const name = prompt("Enter your name");
+fetch("/salary/" + name)
+.then(r=>r.json())
+.then(data=>{
+ data.forEach(s=>{
+  list.innerHTML += `<li>${s.month} : ₹${s.amount}</li>`;
+ });
+});
+</script>

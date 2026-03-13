@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Employee</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 22px;
+    }
+    .container {
+      margin: 60px auto;
+      width: 350px;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2980b9;
+    }
+    a {
+      display: block;
+      margin-top: 15px;
+      text-decoration: none;
+      color: #3498db;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  Employee Management System
+</header>
+
+<div class="container">
+  <h2>Add Employee</h2>
+
+  <input id="name" placeholder="Name">
+  <input id="department" placeholder="Department">
+  <input id="salary" placeholder="Salary">
+
+  <button onclick="add()">Add Employee</button>
+
+  <a href="index.html">⬅ Back to Home</a>
+</div>
+
+<script>
+function add(){
+ fetch("/employees/add",{
+  method:"POST",
+  headers:{ "Content-Type":"application/json" },
+  body:JSON.stringify({
+    name:name.value,
+    department:department.value,
+    salary:salary.value
+  })
+ })
+ .then(res=>res.text())
+ .then(alert);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+<h2>Mark Attendance</h2>
+<input id="emp" placeholder="Employee Name"><br>
+<select id="status">
+  <option>Present</option>
+  <option>Absent</option>
+</select><br>
+<button onclick="mark()">Mark</button>
+
+<script>
+function mark(){
+ fetch("/attendance/mark",{
+  method:"POST",
+  headers:{ "Content-Type":"application/json" },
+  body:JSON.stringify({
+    employee_name:emp.value,
+    status:status.value
+  })
+ }).then(r=>r.text()).then(alert);
+}
+</script>

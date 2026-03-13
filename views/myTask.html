@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Tasks</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+    }
+    .container {
+      width: 500px;
+      margin: 60px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    button {
+      padding: 6px 12px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1e8449;
+    }
+    .done {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>My Assigned Tasks</h2>
+  <ul id="list"></ul>
+  <a href="index.html">⬅ Back</a>
+</div>
+
+<script>
+const name = prompt("Enter your employee name");
+
+fetch("/tasks/" + name)
+.then(res => res.json())
+.then(data => {
+  data.forEach(t => {
+    list.innerHTML += `
+      <li>
+        ${t.task} - 
+        <span class="${t.status === 'Completed' ? 'done' : ''}">
+          ${t.status}
+        </span>
+        ${t.status !== 'Completed'
+          ? `<button onclick="complete(${t.id})">✔ Complete</button>`
+          : ""}
+      </li>
+    `;
+  });
+});
+
+function complete(id){
+  fetch("/tasks/complete/" + id,{
+    method:"PUT"
+  })
+  .then(res=>res.text())
+  .then(()=>{
+    alert("Task Marked as Completed");
+    location.reload();
+  });
+}
+</script>
+
+</body>
+</html>
